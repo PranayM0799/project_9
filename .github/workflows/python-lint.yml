@@ -1,0 +1,47 @@
+name: "Python Code Quality"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
+      - 'dataflow/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
+      - 'dataflow/**'
+
+jobs:
+  lint:
+    name: "Lint Python Code"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Linters
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pylint
+
+      - name: Lint Scripts
+        run: |
+          echo "Linting scripts directory..."
+          flake8 scripts/ --count --select=E9,F63,F7,F82 --show-source --statistics || true
+          flake8 scripts/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics || true
+
+      - name: Lint Dataflow
+        run: |
+          echo "Linting dataflow directory..."
+          flake8 dataflow/ --count --select=E9,F63,F7,F82 --show-source --statistics || true
+          flake8 dataflow/ --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics || true
+

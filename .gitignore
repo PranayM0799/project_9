@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Google Cloud Service Account Keys (SENSITIVE - NEVER COMMIT)
+*.json
+!package.json
+!package-lock.json
+sheets-sa-key.json
+airbyte-sa-key.json
+github-actions-key.json
+*-sa-key.json
+*-key.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform.tfvars
+*.tfvars
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Dataflow temp files
+temp/
+staging/
+
